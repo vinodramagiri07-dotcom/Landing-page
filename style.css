@@ -1,0 +1,164 @@
+/* Ensure padding doesn't affect overall widths */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    /* Perfectly center the container on all screen sizes */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f8f9fa;
+    /* Optional background color for contrast */
+}
+
+.container {
+    display: flex;
+    flex-direction: row;
+    width: 90%;
+    /* Allows breathing room on smaller desktop/tablet screens */
+    max-width: 500px;
+    min-height: 250px;
+    border-radius: 10px;
+    box-shadow: 2px 2px 30px 3px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    /* margin-top: 200px; removed so it centers dynamically */
+}
+
+.container-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 60%;
+    /* Scalable width instead of 300px */
+    padding: 20px;
+    /* Added padding for inner spacing */
+    background-color: rgb(30, 139, 222);
+    border-top-right-radius: 50px;
+    border-bottom-right-radius: 50px;
+    color: white;
+}
+
+.hello {
+    margin-bottom: 0;
+}
+
+.para {
+    margin: 0;
+    font-size: small;
+    text-align: center;
+}
+
+.form1 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.form1 input {
+    background-color: transparent;
+    color: white;
+    border: 2px solid white;
+    border-radius: 15px;
+    padding: 5px 20px;
+}
+
+.Register {
+    width: 100px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.container-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 40%;
+    /* Scalable width instead of 200px */
+    padding: 20px;
+    /* Added padding for inner spacing */
+}
+
+.login {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.name,
+.password {
+    margin: 3px 0;
+    padding: 8px;
+    /* Increased padding for better mobile tapping */
+    background-color: rgb(238, 234, 234);
+    border-radius: 3px;
+    border: 0;
+    width: 100%;
+}
+
+.log {
+    background-color: rgb(30, 139, 222);
+    border-radius: 5px;
+    color: rgb(255, 252, 252);
+    width: 100%;
+    padding: 10px;
+    /* Replaced height: 25% to prevent mobile collapse */
+    margin: 10px 0;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    cursor: pointer;
+}
+
+.para2 {
+    margin: 0;
+    text-align: center;
+    font-size: 0.6rem;
+    padding: 5px 0;
+}
+
+.social-icons {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    margin: 10px 0;
+}
+
+a {
+    padding: 0 10px;
+}
+
+/* =========================================
+   MEDIA QUERIES FOR RESPONSIVENESS
+   ========================================= */
+
+@media screen and (max-width: 600px) {
+    .container {
+        flex-direction: column;
+        width: 85%;
+        /* Ensures it doesn't touch the very edges of mobile screens */
+        max-width: 350px;
+        /* Keeps the stacked view compact */
+    }
+
+    .container-left {
+        width: 100%;
+        padding: 40px 20px;
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+
+    .container-right {
+        width: 100%;
+        padding: 40px 30px;
+    }
+}
